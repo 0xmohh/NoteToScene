@@ -5,6 +5,7 @@ The voiced lesson: `~/Downloads/<Name>_narrated_lesson.mp4`. A neural voice read
 ## Ideal State
 
 - English narration is voiced locally with Kokoro `am_michael` by default. When edge-tts is used instead (Arabic, or Kokoro unavailable), the person agreed that narration text goes to Microsoft's speech service before the first clip was generated.
+- When the chosen voice's backend is missing or fails (Kokoro has no `~/.notetoscene-tts` venv, or `voice_kokoro.py` errors; ElevenLabs has no `ELEVENLABS_API_KEY`), the narration is never silently sent to a cloud service in its place. The person is told the backend is missing and offered, in one line: **install it** (for Kokoro, the Setup.md "Voice" commands — a one-time step), or a no-install alternative — **Windows SAPI** (`voice_sapi.py`, local, instant) now, or **edge-tts** (fast, but sends the narration text to Microsoft's speech service, so it needs the person's agreement). For a Kokoro pick the recommended offer is to install Kokoro, since it is the voice they asked for.
 - Every line of `teach.js` has a clip. `voice/timing.json`, `voice/narration.wav` and `voice/captions.srt` exist, and `narrated.html` reports a `duration` within 1.5 s of `narration.wav`.
 - The finished MP4 has video, AAC audio and `mov_text` subtitle tracks. A sampled 8-second window has speech-level volume (mean above -35 dB), and a mid-video frame was viewed.
 - The person hears which voice was used, and the narrated length.
