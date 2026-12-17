@@ -10,7 +10,14 @@ Give it a module's notes (HTML, PDF or Markdown) and it produces:
 
 Behind the videos are a scene plan that covers every point in the notes, with a coverage audit that shows where each section landed, and a teacher narration: a hook for every scene, and a plain explanation with a concrete example for every point.
 
-Everything runs on your own computer. The voice is [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) running locally, with an optional Microsoft neural voice through edge-tts.
+Everything runs on your own computer by default. At the start it asks which voice should read the narration, with four choices:
+
+- **Kokoro (default)** — a warm AI voice from [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) running locally: free, unlimited, nothing leaves the machine.
+- **Windows built-in (SAPI)** — the Microsoft David / Zira voices: fully local, no install, plainest sound.
+- **ElevenLabs** — the most natural voice, through the [ElevenLabs](https://elevenlabs.io) API: paid, needs an `ELEVENLABS_API_KEY`, and the narration text is sent to their servers.
+- **Claude's voice** — no MP4; the lesson becomes a claude.ai page that speaks live in Claude's own voice (Claude Code only, needs Node). Plays only inside Claude's page in a browser.
+
+An optional Microsoft neural voice through edge-tts is also available, and voices the Arabic narration.
 
 ## Prerequisites (Windows)
 
@@ -49,13 +56,13 @@ In Codex, allow network access and long-running commands: the installs need the 
 - Claude Code: `/NoteToScene C:\path\to\your_notes.html`
 - Codex: `$NoteToScene C:\path\to\your_notes.html`, or ask *"make a lesson video from C:\path\to\your_notes.html"*
 
-It asks one question first: does the computer have a graphics card or built-in graphics? It then checks the hardware, renders a short test clip and tells you how long the videos will take before it starts. The finished MP4 files are saved to your Downloads folder.
+It asks two questions first: does the computer have a graphics card or built-in graphics, and which voice should read the narration? It then checks the hardware, renders a short test clip and tells you how long the videos will take before it starts. The finished MP4 files are saved to your Downloads folder.
 
 ## Notes
 
 - **Without a usable GPU, NoteToScene falls back to the CPU, and that is much slower.** A full lesson can take several hours to render and voice, and the skill tells you its estimate before it starts.
 - An internet connection is needed while rendering, because the 3D engine (three.js) and the fonts load from the web.
-- edge-tts sends the narration text to Microsoft's speech service. Kokoro keeps everything on your computer.
+- Kokoro and the Windows SAPI voices keep everything on your computer. edge-tts sends the narration text to Microsoft's speech service, and ElevenLabs sends it to theirs (and needs an `ELEVENLABS_API_KEY`). The ElevenLabs free tier covers only about 10 minutes of audio a month — one lesson runs over that.
 - Claude Code only: it can also make a claude.ai page narrated live in a Claude voice (needs Node).
 - Tested on Windows 11 with Claude Code. It is written for Codex too, but has not been tested there.
 
