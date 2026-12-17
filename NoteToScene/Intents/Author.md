@@ -4,7 +4,14 @@ A complete, checked lesson plan for one module: `scenes.js` (what is on screen) 
 
 ## Ideal State
 
-- One question only, before anything else: "Does this computer have a graphics card (NVIDIA or AMD), or built-in graphics such as Intel Core Ultra or Iris?" The answer drives the hardware check in `Intents/Render.md` § Hardware check; the person's answer is remembered for the rest of the session and not asked again. No other questions are asked before starting. The defaults are **English**, the **videos** (silent MP4 and narrated MP4, with their scripts and captions), the **Kokoro Michael** voice (`am_michael`, local, on an NVIDIA GPU or the CPU; edge-tts Andrew is the fallback when Kokoro is unavailable, and edge-tts voices Arabic) and **30 fps**, unless the request itself names something else. The Claude-voiced artifact is made only when the request asks for it. The defaults are stated in one line at the start.
+- Two questions only, before anything else, asked together in one `AskUserQuestion` call so the person answers both at once; both answers are remembered for the rest of the session and not asked again. No other questions are asked before starting.
+  1. **Hardware:** "Does this computer have a graphics card (NVIDIA or AMD), or built-in graphics such as Intel Core Ultra or Iris?" The answer drives the hardware check in `Intents/Render.md` § Hardware check.
+  2. **Voice:** "Which voice should read the narration?" with these four options (the voice table in `Intents/Narrate.md` maps each to its backend):
+     - **Local AI — Kokoro Michael (default, recommended):** `am_michael`, runs on this PC, free and unlimited, nothing leaves the machine. The default when the person does not pick.
+     - **Windows built-in (SAPI):** `voice_sapi.py`, the Microsoft David / Zira voices, fully local, no key, plainest sound.
+     - **API — ElevenLabs:** `voice_eleven.py`, most natural, but paid and the narration text is sent to ElevenLabs' servers; needs `ELEVENLABS_API_KEY` and the person's agreement. The free tier covers only ~10 min of audio a month (one lesson runs over that), so state a dollar/length estimate from the character count before a full run.
+     - **Claude's voice (artifact only):** no MP4; the lesson becomes a claude.ai artifact that speaks live in Claude's voice through the page. Runs the **Artifact** intent instead of **Narrate**. Say plainly that this voice plays only inside Claude's own page in a browser — it cannot be put into an MP4 and does not play in ChatGPT or other players.
+  The other defaults are not asked: **English**, the **videos** (silent MP4 and narrated MP4, with their scripts and captions) and **30 fps**, unless the request itself names something else. When the request already names a voice or asks for the Claude-voiced artifact, skip the voice question and use it. The chosen voice and the other defaults are stated in one line at the start. For Arabic, edge-tts voices the narration (`ar-SA-HamedNeural` by default) whichever voice family was picked, since Kokoro and SAPI have no Arabic.
 - Only when the request asks for Arabic, every scene title, point, tile label and teaching line is written in clear Modern Standard Arabic. Technical terms, commands, event IDs and acronyms stay in their original Latin form inside `<code>` or as-is (e.g. `Get-WinEvent`, `4625`, `SIEM`), and the project is built with `--lang ar`, which gives a right-to-left layout and the Cairo font.
 - The whole source was read: every page of a PDF, and every section of an HTML or Markdown file, including tables, callouts, examples, exam traps, revision sheets and self-test questions.
 - `scenes.js` defines `var SC=[...]`, one object per scene: `k` (section kicker in capitals), `t` (title), `m` (motif), the motif's items, and `b`, 2 to 6 points as `["text with <b>bold</b> terms", hi]`. `hi` is the motif item that lights up, or -1.
@@ -20,7 +27,7 @@ A complete, checked lesson plan for one module: `scenes.js` (what is on screen) 
 - Never invents facts, products or numbers beyond the source. An example illustrates a source point and does not add a new claim. A source inconsistency is reported in the scene that covers it, the way the notes report it.
 - Never puts more than 6 points in a scene, or a point over about 190 characters. A long section is split into scenes.
 - Never builds on a guessed file: if the path is missing or unreadable, ask once.
-- Never asks which language, outputs, voice or frame rate; use the defaults above unless the request names one.
+- Asks only the two opening questions (hardware and voice); never asks about language, outputs or frame rate — use the defaults above unless the request names one.
 
 ## Tool contract
 

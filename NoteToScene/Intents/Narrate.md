@@ -29,6 +29,26 @@ bun build.ts narrated --project ~/NoteToSceneProjects/<slug>
 bun record.ts --page ~/NoteToSceneProjects/<slug>/narrated.html --fps 30 --out ~/NoteToSceneProjects/<slug>/voice/silent.mp4   # background
 cd ~/NoteToSceneProjects/<slug>/voice && ffmpeg -v error -y -i silent.mp4 -i narration.wav -i captions.srt -map 0:v -map 1:a -map 2 -c:v copy -c:a aac -b:a 128k -c:s mov_text -metadata:s:a:0 language=eng -metadata:s:s:0 language=eng -movflags +faststart -shortest ~/Downloads/<Name>_narrated_lesson.mp4
 ```
+**Windows built-in (SAPI, local, no key, no install):** the Microsoft David (male) / Zira (female) voices. Plainest sound, but nothing to install and nothing leaves the PC. English only. Uses the system `python` (stdlib only) with ffmpeg on PATH.
+```bash
+cd <skill-dir>/Tools
+python voice_sapi.py --list                                                                               # installed voices
+python voice_sapi.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice --voice "Microsoft David Desktop" --limit 3   # sample
+python voice_sapi.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice --voice "Microsoft David Desktop"
+python voice_build.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice           # timing from the cached clips
+```
+
+**ElevenLabs (API, paid cloud, most natural):** needs `ELEVENLABS_API_KEY` in the environment, and the person's agreement that narration text goes to ElevenLabs' servers (only lesson text, never personal data). The free tier is ~10 min of audio a month — one lesson exceeds it; $5 Starter ≈ 30k credits (~43 min on a standard voice, ~85 min on Flash/Turbo at 0.5 credit/char). State a length/cost estimate from the character count before a full run; the `--list` and the sample call print the cost line. Uses the system `python` (stdlib only) with ffmpeg on PATH.
+```bash
+cd <skill-dir>/Tools
+ELEVENLABS_API_KEY=... python voice_eleven.py --list                                                       # account voices
+ELEVENLABS_API_KEY=... python voice_eleven.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice --model eleven_turbo_v2_5 --limit 3   # sample + cost
+ELEVENLABS_API_KEY=... python voice_eleven.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice --model eleven_turbo_v2_5
+python voice_build.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice           # timing from the cached clips
+```
+
+**Claude's voice:** not a Narrate option — it has no MP4. The lesson becomes a claude.ai artifact that speaks live through the page's `tts` capability; run the **Artifact** intent (`Intents/Artifact.md`) instead. This voice plays only inside Claude's own page in a browser; it cannot be written to a file and does not play in ChatGPT or other players.
+
 **Kokoro (local, GPU, ready-made voices, no recording):** male `am_michael` (default), `am_adam`, `am_eric`, `am_liam`, British `bm_george`, `bm_lewis`; female `af_heart`, `af_bella`. English only.
 ```bash
 ~/.notetoscene-tts/Scripts/python.exe voice_kokoro.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice --voice am_michael --limit 3   # sample first
@@ -54,6 +74,9 @@ With Chatterbox nothing leaves the PC. It adds an inaudible watermark. `--lang a
 | User says | Argument | Effect |
 |-----------|----------|--------|
 | "male teacher voice" (default) | Kokoro `--voice am_michael` | local, GPU, warm |
+| "Windows voice", "built-in", "free local" | `voice_sapi.py --voice "Microsoft David Desktop"` | local SAPI, no key, plain |
+| "Zira", "Windows female" | `voice_sapi.py --voice "Microsoft Zira Desktop"` | local SAPI, female |
+| "ElevenLabs", "best voice", "most natural" | `voice_eleven.py --model eleven_turbo_v2_5` | paid API, needs key |
 | "Andrew", "edge voice" | `en-US-AndrewNeural` | edge-tts, warm, confident |
 | "female voice" | `en-US-AvaNeural` or `en-US-EmmaNeural` | expressive / clear |
 | "casual voice" | `en-US-BrianNeural` | approachable |
