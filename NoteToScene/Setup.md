@@ -1,6 +1,6 @@
 # NoteToScene setup
 
-Built and tested on Windows 11 with Git Bash (the shell Claude Code uses on Windows). It is written for Claude Code and Codex; it was tested in Claude Code only. `<skill-dir>` means this skill's folder: `~/.claude/skills/NoteToScene` in Claude Code, `~/.codex/skills/NoteToScene` in Codex.
+Built and tested on Windows 11, using the POSIX shell Claude Code provides through its Bash tool on Windows. It is written for Claude Code and Codex; it was tested in Claude Code only. `<skill-dir>` means this skill's folder: `~/.claude/skills/NoteToScene` in Claude Code, `~/.codex/skills/NoteToScene` in Codex.
 
 ## 1. What it needs
 
