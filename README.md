@@ -25,14 +25,13 @@ Install these in order, in PowerShell:
 
 | # | What | Install |
 |---|---|---|
-| 1 | Git for Windows | `winget install Git.Git` |
-| 2 | **Claude Code** (needs a Claude subscription) **or Codex** (needs a ChatGPT plan or OpenAI key) | Claude Code: `irm https://claude.ai/install.ps1 \| iex`<br>Codex: `npm install -g @openai/codex` (needs Node) |
-| 3 | Bun | `irm bun.sh/install.ps1 \| iex` |
-| 4 | ffmpeg | `winget install Gyan.FFmpeg` |
-| 5 | Python | `winget install Python.Python.3.12` |
-| 6 | uv | `python -m pip install --user uv` |
+| 1 | **Claude Code** (needs a Claude subscription) **or Codex** (needs a ChatGPT plan or OpenAI key) | Claude Code: `irm https://claude.ai/install.ps1 \| iex`<br>Codex: `npm install -g @openai/codex` (needs Node) |
+| 2 | Bun | `irm bun.sh/install.ps1 \| iex` |
+| 3 | ffmpeg | `winget install Gyan.FFmpeg` |
+| 4 | Python | `winget install Python.Python.3.12` |
+| 5 | uv | `python -m pip install --user uv` |
 
-Close and reopen the terminal after steps 4 and 5.
+Close and reopen the terminal after steps 3 and 4.
 
 ## Install the skill
 
