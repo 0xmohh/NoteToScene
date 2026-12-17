@@ -23,7 +23,7 @@ The voiced lesson: `~/Downloads/<Name>_narrated_lesson.mp4`. A neural voice read
 
 ```bash
 pip install --user edge-tts                       # once
-cd ~/.claude/skills/NoteToScene/Tools
+cd <skill-dir>/Tools
 python voice_build.py ~/NoteToSceneProjects/<slug>/lines.json ~/NoteToSceneProjects/<slug>/voice en-US-AndrewNeural
 bun build.ts narrated --project ~/NoteToSceneProjects/<slug>
 bun record.ts --page ~/NoteToSceneProjects/<slug>/narrated.html --fps 30 --out ~/NoteToSceneProjects/<slug>/voice/silent.mp4   # background

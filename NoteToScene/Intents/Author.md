@@ -27,8 +27,8 @@ A complete, checked lesson plan for one module: `scenes.js` (what is on screen) 
 ```bash
 mkdir -p ~/NoteToSceneProjects/<slug>
 # write scenes.js and teach.js there with the Write tool
-bun ~/.claude/skills/NoteToScene/Tools/build.ts check --project ~/NoteToSceneProjects/<slug>
-bun ~/.claude/skills/NoteToScene/Tools/build.ts all --project ~/NoteToSceneProjects/<slug> --title "<Module title>" --lang en|ar
+bun <skill-dir>/Tools/build.ts check --project ~/NoteToSceneProjects/<slug>
+bun <skill-dir>/Tools/build.ts all --project ~/NoteToSceneProjects/<slug> --title "<Module title>" --lang en|ar
 ```
 `--title` and `--lang` are saved in `project.json`; later commands reuse them.
 `check` prints scene and point counts, the silent length and the narration length, or each problem; exit 1 on any problem. `all` writes `page.html`, `script.md`, `captions.srt`, `teacher_script.md`, `lines.json` and `artifact.html` (the artifact file is only uploaded when the person asks for the artifact).

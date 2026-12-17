@@ -21,7 +21,7 @@ The silent lesson video: `~/Downloads/<Name>_explained.mp4` at 1280×720, with t
 ## Tool contract
 
 ```bash
-cd ~/.claude/skills/NoteToScene/Tools
+cd <skill-dir>/Tools
 bun record.ts --page ~/NoteToSceneProjects/<slug>/page.html --stills 30,400,900 --stills-dir ~/NoteToSceneProjects/<slug>/stills
 bun record.ts --page ~/NoteToSceneProjects/<slug>/page.html --fps 30 --out ~/NoteToSceneProjects/<slug>/silent.mp4      # run in background; 30 is the default
 ffmpeg -v error -y -i silent.mp4 -i captions.srt -map 0:v -map 1 -c:v copy -c:s mov_text -metadata:s:s:0 language=eng -disposition:s:0 default -movflags +faststart ~/Downloads/<Name>_explained.mp4

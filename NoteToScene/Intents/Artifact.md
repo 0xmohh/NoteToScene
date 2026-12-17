@@ -18,7 +18,7 @@ A private claude.ai artifact of the lesson that a Claude voice teaches live. "Pl
 ## Tool contract
 
 ```bash
-bun ~/.claude/skills/NoteToScene/Tools/build.ts artifact --project ~/NoteToSceneProjects/<slug> --title "<Module title>"
+bun <skill-dir>/Tools/build.ts artifact --project ~/NoteToSceneProjects/<slug> --title "<Module title>"
 cp ~/NoteToSceneProjects/<slug>/artifact.html <a folder inside the session's working directory>/index.html
 ```
 Then `publish_files` with that `index.html` (new artifact: `title` and `icon` "play"; update: `slug` and `base_version`), and `declare_capabilities` with `{"tts": {}}` and the returned version. The client attaches only files inside the session's working directory, so copy the file there first. To preview, serve it over http: Playwright refuses `file://`.

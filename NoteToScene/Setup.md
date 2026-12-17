@@ -1,13 +1,13 @@
 # NoteToScene setup
 
-Built and tested on Windows 11 with Git Bash (the shell Claude Code uses on Windows). The tool paths below are Windows paths.
+Built and tested on Windows 11 with Git Bash (the shell Claude Code uses on Windows). It is written for Claude Code and Codex; it was tested in Claude Code only. `<skill-dir>` means this skill's folder: `~/.claude/skills/NoteToScene` in Claude Code, `~/.codex/skills/NoteToScene` in Codex.
 
 ## 1. What it needs
 
-- **Claude Code**, with this folder at `~/.claude/skills/NoteToScene/`.
+- **Claude Code** (this folder at `~/.claude/skills/NoteToScene/`) or **Codex** (this folder at `~/.codex/skills/NoteToScene/`; allow network access and long-running commands, which the installs and renders need).
 - **Bun** for `build.ts` and `record.ts`: `powershell -c "irm bun.sh/install.ps1 | iex"` (installs to `~/.bun/bin/bun`). **Node** for `artifact.cjs` (only for the claude.ai artifact).
 - **ffmpeg / ffprobe** on PATH: `winget install Gyan.FFmpeg`.
-- **playwright-core** for the recorder: `cd ~/.claude/skills/NoteToScene/Tools && ~/.bun/bin/bun install`.
+- **playwright-core** for the recorder: `cd <skill-dir>/Tools && ~/.bun/bin/bun install`.
 - **Playwright Chromium** under `%LOCALAPPDATA%/ms-playwright/chromium-*`: `npx playwright install chromium`, or set `NOTETOSCENE_CHROME` to a Chrome executable.
 - Internet at render time: the engine loads three.js from cdnjs and fonts from Google Fonts.
 
@@ -52,7 +52,7 @@ Nothing to configure. Projects are created in `~/NoteToSceneProjects/<slug>/`.
 After the first project is authored:
 
 ```bash
-~/.bun/bin/bun ~/.claude/skills/NoteToScene/Tools/build.ts check --project "$HOME/NoteToSceneProjects/<slug>"
-~/.bun/bin/bun ~/.claude/skills/NoteToScene/Tools/record.ts --page "$HOME/NoteToSceneProjects/<slug>/page.html" --stills 10 --stills-dir "$HOME/NoteToSceneProjects/<slug>/stills"
+~/.bun/bin/bun <skill-dir>/Tools/build.ts check --project "$HOME/NoteToSceneProjects/<slug>"
+~/.bun/bin/bun <skill-dir>/Tools/record.ts --page "$HOME/NoteToSceneProjects/<slug>/page.html" --stills 10 --stills-dir "$HOME/NoteToSceneProjects/<slug>/stills"
 ```
 The first prints `ok: N scenes, M points, silent mm:ss, narration ~X min`; the second prints `duration …` and writes `stills/at-10.png`. `--project` must be an absolute path.

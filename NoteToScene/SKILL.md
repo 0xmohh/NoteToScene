@@ -6,13 +6,15 @@ metadata:
   short-description: "Course module or study notes to a full-coverage 3D lesson: scene plan, teacher narration, silent and narrated MP4s, scripts, Claude-voiced artifact."
 evals:
   deterministic:
-    - command: "bun skills/NoteToScene/Tools/build.ts check --project $HOME/NoteToSceneProjects/<slug>"
+    - command: "bun <skill-dir>/Tools/build.ts check --project $HOME/NoteToSceneProjects/<slug>"
       falsifier: "exits 1 when a scene and its narration fall out of step, a motif is unknown or a point is too long for the panel"
 ---
 
 # NoteToScene
 
 NoteToScene turns one course module, a file of study notes, into a lesson that covers every point in it. The model does the judgment work: it reads the whole file, plans scenes, audits coverage against the source, and writes a teacher narration. The tools do the rest without judgment. `Tools/engine.html` is a three.js voxel stage with one 3D motif per scene and a panel of points. `Tools/build.ts` turns `scenes.js` and `teach.js` into pages, scripts and captions. `Tools/record.ts` renders frames with Playwright's Chromium and ffmpeg, `Tools/voice_build.py` voices the narration (`Tools/voice_kokoro.py` with the local Kokoro `am_michael` voice by default, or a Microsoft neural voice through edge-tts for Arabic), and `Tools/artifact.cjs` makes the claude.ai page narrated live in a Claude voice. A project lives in `~/NoteToSceneProjects/<slug>/`, and finished files are copied to `~/Downloads/`. Every timing is a pure function of the scene list, so the page, the MP4, the captions and the scripts always agree.
+
+It runs in Claude Code and in Codex. In every command, `<skill-dir>` is this skill's own folder: `~/.claude/skills/NoteToScene` in Claude Code, `~/.codex/skills/NoteToScene` in Codex. Everything except the Artifact intent works in both; the artifact needs claude.ai, so in Codex it is not offered.
 
 ## Ideal State
 
@@ -27,7 +29,7 @@ NoteToScene turns one course module, a file of study notes, into a lesson that c
 | **Author** | "make a video of this module", "turn my notes into a video", first step of any run | `Intents/Author.md` |
 | **Render** | "render the video", "silent video", "make the MP4" | `Intents/Render.md` |
 | **Narrate** | "add a voice", "narrated video", "teacher voice-over" | `Intents/Narrate.md` |
-| **Artifact** | "narrated with Claude's voice", "make it an artifact", "open it in Claude" | `Intents/Artifact.md` |
+| **Artifact** (Claude only) | "narrated with Claude's voice", "make it an artifact", "open it in Claude" | `Intents/Artifact.md` |
 
 | File | Read when |
 |------|-----------|
