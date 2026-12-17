@@ -58,3 +58,7 @@ It asks one question first: does the computer have a graphics card or built-in g
 - edge-tts sends the narration text to Microsoft's speech service. Kokoro keeps everything on your computer.
 - Claude Code only: it can also make a claude.ai page narrated live in a Claude voice (needs Node).
 - Tested on Windows 11 with Claude Code. It is written for Codex too, but has not been tested there.
+
+## License
+
+[MIT](LICENSE)
