@@ -50,20 +50,9 @@ In Claude Code:
 
 It asks one question first: does the computer have a graphics card or built-in graphics? It then checks the hardware, renders a short test clip and tells you how long the videos will take before it starts. The finished files are saved to your Downloads folder.
 
-## Speed
-
-These are times for a 40-minute lesson.
-
-| Machine | Silent video render |
-|---|---|
-| NVIDIA GPU (RTX 3060 Ti) | about 15 minutes |
-| Built-in GPU (Intel Core Ultra, Iris) | faster than the CPU alone; not measured |
-| CPU only | about 2 hours (render at 15 fps to halve it) |
-
-The narrated video is about twice as long as the silent one, so it takes about twice as long to render. The voice runs on the CPU unless the computer has an NVIDIA card.
-
 ## Notes
 
+- **Without a usable GPU, NoteToScene falls back to the CPU, and that is much slower.** A full lesson can take several hours to render and voice, and the skill tells you its estimate before it starts.
 - An internet connection is needed while rendering, because the 3D engine (three.js) and the fonts load from the web.
 - edge-tts sends the narration text to Microsoft's speech service. Kokoro keeps everything on your computer.
 - Tested on Windows 11.
