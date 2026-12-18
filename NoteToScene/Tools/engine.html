@@ -124,7 +124,7 @@ function seg(t,a,b){return clamp((t-a)/(b-a),0,1)}
 function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
 function back(x){var c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)}
 function idxAt(t){var i=0;while(i<SC.length-1&&t>=SC[i].e)i++;return i}
-var shown=-1,lis=[];
+var shown=-1,lis=[],SLIDE=false;
 function panel(i,lt){var s=SC[i];
   if(shown!==i){shown=i;document.getElementById("kicker").textContent=s.k;document.getElementById("title").textContent=s.t;document.getElementById("chapter").textContent=(i+1)+" / "+SC.length;
     var ul=document.getElementById("list");ul.textContent="";lis=s.b.map(function(p){var li=document.createElement("li");li.innerHTML=p[0];ul.append(li);return li})}
@@ -137,7 +137,7 @@ function seek(t){t=clamp(t,0,DUR);var i=idxAt(t),s=SC[i],lt=t-s.a;
   var x=s.x;if(i>0&&lt<1.1){x=SC[i-1].x+(s.x-SC[i-1].x)*ease(seg(lt,0,1.1))}
   cam.position.set(x+Math.sin(t*.22)*1.1,1.6+Math.sin(t*.3)*.2,21);cam.lookAt(x+.5,.4,0);
   sun.position.set(x+6,14,12);sun.target.position.set(x-5,0,0);
-  var hi=panel(i,lt);
+  var hi=panel(i,lt);if(SLIDE)hi=-1;
   [i-1,i,i+1].forEach(function(j){if(j<0||j>=SC.length)return;var r=built[j],own=j===i,ltj=t-SC[j].a;
     r.g.rotation.y=Math.sin(t*.25+j)*.16;
     r.items.forEach(function(it,k){var u=it.userData,pop=own?back(seg(ltj,.25+k*.1,.85+k*.1)):j<i?1:0;pop=Math.max(.001,pop);
@@ -149,6 +149,9 @@ function seek(t){t=clamp(t,0,DUR);var i=idxAt(t),s=SC[i],lt=t-s.a;
   document.getElementById("bar").style.width=(t/DUR*100)+"%";
   renderer.render(scene,cam)}
 window.seek=seek;window.DURATION=DUR;
+/* slides (record.ts --pdf): the moment in each scene when every point is on screen; no single tile lit, double-size render */
+window.SLIDES=SC.map(function(s){return s.a+s.bt[s.bt.length-1]+.8});
+window.slideMode=function(){SLIDE=true;renderer.setPixelRatio(2);renderer.setSize(W,H,false)};
 
 /* ---------------- player (hidden when recording) ---------------- */
 var rec=/[?&]record/.test(location.search);if(rec)document.body.classList.add("rec");

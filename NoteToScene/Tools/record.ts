@@ -4,6 +4,7 @@
 //
 // usage: bun record.ts --page <page.html> --out <file.mp4> [--fps 30] [--workers N] [--gpu on|off] [--start s] [--end s]
 //        bun record.ts --page <page.html> --stills 12,75 --stills-dir <dir> [--gpu on|off]
+//        bun record.ts --page <page.html> --pdf <file.pdf>   one slide per scene, all points shown, selectable text
 //        bun record.ts --page <page.html> --probe        prints the WebGL renderer each GPU mode gets, then exits
 //   --workers  parallel browsers (default: half the CPU cores, at most 6)
 //   --gpu      on = ANGLE Direct3D 11 (hardware), off = SwiftShader (software). Default on; falls back to off
@@ -72,6 +73,41 @@ if (stills) {
     console.log("still", s);
   }
   await first.browser.close();
+  process.exit(0);
+}
+
+const pdf = opt("pdf");
+if (pdf) {
+  const p = first.page;
+  const times: number[] | undefined = await p.evaluate(() => (window as any).SLIDES);
+  if (!times) { console.error("this page was built before slides existed; run: bun build.ts page --project <dir>"); process.exit(2); }
+  await p.evaluate(() => (window as any).slideMode());
+  // each slide is a copy of the frame: the 3D scene as an image, the text still text
+  const over: number[] = await p.evaluate(ts => {
+    const deck = document.createElement("div"); deck.id = "deck"; const tall: number[] = [];
+    const frame = document.getElementById("frame")!, cv = document.getElementById("gl") as HTMLCanvasElement;
+    ts.forEach((t, i) => {
+      (window as any).seek(t);
+      const panel = frame.querySelector(".panel")!; if (panel.scrollHeight > panel.clientHeight + 1) tall.push(i + 1);
+      const c = frame.cloneNode(true) as HTMLElement; c.removeAttribute("id"); c.className = "slide";
+      const img = document.createElement("img"); img.src = cv.toDataURL("image/jpeg", 0.9);
+      c.querySelector("canvas")!.replaceWith(img); c.querySelector(".bar")!.remove();
+      c.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+      deck.append(c);
+    });
+    document.getElementById("stage")!.remove(); document.getElementById("ui")?.remove(); document.body.append(deck);
+    const st = document.createElement("style");
+    st.textContent = "@page{size:1280px 720px;margin:0}html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}" +
+      ".slide{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg);container-type:inline-size;break-after:page;break-inside:avoid}.slide:last-child{break-after:auto}" +
+      ".slide img{position:absolute;inset:0;width:100%;height:100%}.slide li{color:var(--ink);opacity:1!important;transform:none!important}.slide li::before{background:var(--gold)}.slide .panel{opacity:1!important}";
+    document.head.append(st);
+    return Promise.all([...deck.querySelectorAll("img")].map(i => i.decode())).then(() => tall);
+  }, times);
+  if (over.length) console.log("text taller than the panel on slides: " + over.join(", "));
+  mkdirSync(dirname(pdf), { recursive: true });
+  await p.pdf({ path: pdf, width: "1280px", height: "720px", printBackground: true, preferCSSPageSize: true, timeout: 300000 });
+  await first.browser.close();
+  console.log(`wrote ${pdf}, ${times.length} slides`);
   process.exit(0);
 }
 

@@ -6,6 +6,7 @@ Give it a module's notes (HTML, PDF or Markdown) and it produces:
 
 - **A silent MP4 video** with 3D voxel scenes and built-in captions.
 - **A narrated MP4 video** in which a teacher voice explains every point and the scenes follow the voice line by line.
+- **A PDF of the slides**, one page per scene, with every point shown and selectable text.
 - **Timed scripts** (`.md`) and captions (`.srt`).
 
 Behind the videos are a scene plan that covers every point in the notes, with a coverage audit that shows where each section landed, and a teacher narration: a hook for every scene, and a plain explanation with a concrete example for every point.
@@ -55,7 +56,9 @@ In Codex, allow network access and long-running commands: the installs need the 
 - Claude Code: `/NoteToScene C:\path\to\your_notes.html`
 - Codex: `$NoteToScene C:\path\to\your_notes.html`, or ask *"make a lesson video from C:\path\to\your_notes.html"*
 
-It asks two questions first: does the computer have a graphics card or built-in graphics, and which voice should read the narration? It then checks the hardware, renders a short test clip and tells you how long the videos will take before it starts. The finished MP4 files are saved to your Downloads folder.
+It asks two questions first: does the computer have a graphics card or built-in graphics, and which voice should read the narration? It then checks the hardware, renders a short test clip and tells you how long the videos will take before it starts. The finished MP4 files and the slides PDF are saved to your Downloads folder.
+
+To get only the PDF, without rendering a video, ask for *"just the slides"*.
 
 ## Notes
 

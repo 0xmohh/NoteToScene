@@ -1,12 +1,13 @@
 # Render
 
-The silent lesson video: `~/Downloads/<Name>_explained.mp4` at 1280×720, with the on-screen points built in as a caption track, plus its `.srt` and timed `script.md` beside it.
+The silent lesson video: `~/Downloads/<Name>_explained.mp4` at 1280×720, with the on-screen points built in as a caption track, plus its `.srt` and timed `script.md` beside it, and the slides as `~/Downloads/<Name>_slides.pdf`: the same scenes as the video, one page each.
 
 ## Ideal State
 
 - Stills of the densest scenes (most tiles, most points, `compare` and `stairs` with 6 items) were viewed before the full render, and no motif overlaps the text panel or leaves the frame.
 - The MP4's duration matches the `duration` that `record.ts` printed, to within one second, and it has a video track and a `mov_text` subtitle track.
 - A frame from the middle of the finished file was extracted and viewed.
+- The slides PDF is made on every run, without being asked. Its page count equals the scene count from `build.ts check`, every point shows on its page, and pages from the start, middle and end were viewed.
 - The video is opened for the person once it is verified, and they get progress as frames done out of the total, with a clock-time estimate, whenever they ask.
 
 - Before the first render, the hardware is settled (§ Hardware check): a "yes" answer was checked by detection and the `--probe` renderer line, a "no" (or a detection that finds no usable GPU) was told plainly that rendering and voicing run on the CPU, and either way the person got a time estimate for the silent video, the voice and the narrated video before anything long started.
@@ -24,9 +25,12 @@ The silent lesson video: `~/Downloads/<Name>_explained.mp4` at 1280×720, with t
 cd <skill-dir>/Tools
 bun record.ts --page ~/NoteToSceneProjects/<slug>/page.html --stills 30,400,900 --stills-dir ~/NoteToSceneProjects/<slug>/stills
 bun record.ts --page ~/NoteToSceneProjects/<slug>/page.html --fps 30 --out ~/NoteToSceneProjects/<slug>/silent.mp4      # run in background; 30 is the default
+bun record.ts --page ~/NoteToSceneProjects/<slug>/page.html --pdf ~/Downloads/<Name>_slides.pdf      # slides PDF, seconds not minutes
 ffmpeg -v error -y -i silent.mp4 -i captions.srt -map 0:v -map 1 -c:v copy -c:s mov_text -metadata:s:s:0 language=eng -disposition:s:0 default -movflags +faststart ~/Downloads/<Name>_explained.mp4
 ```
 `record.ts` prints `duration <seconds>` first, then `frame N/TOTAL` every 150 frames. 30 fps is the default. By default the recorder uses the GPU (ANGLE Direct3D 11) and half the CPU cores as parallel workers (at most 6), each rendering one stretch of the timeline into a part file that is joined without re-encoding. That is about 46 frames a second on an RTX 3060 Ti, so a 26-minute lesson takes about 17 minutes. It prints `renderer …` (check it names the GPU), then rendered fps and an ETA every 300 frames. `--probe` shows which renderer each mode gets. It finds Chromium under `%LOCALAPPDATA%/ms-playwright/chromium-*`; override it with `NOTETOSCENE_CHROME`.
+
+**Slides PDF.** `--pdf` writes one 16:9 page per scene with all its points shown and no single tile lit; the text is real (selectable, searchable) and the 3D scene is a 2560×1440 image. It needs no finished video, so it can be handed over before the long render. CSA06: 103 pages, 12 MB, 9 s on the GPU (2026-12-19). It prints `text taller than the panel on slides: …` when a page overflows; split those scenes. A `page.html` built before this existed exits 2: run `bun build.ts page --project <dir>` first.
 
 ### Hardware check
 
@@ -58,6 +62,7 @@ render minutes ≈ (video seconds × fps) ÷ measured fps ÷ 60, for the silent 
 | "no GPU" / GPU errors | `--gpu off` | software rendering, about 4.6× slower |
 | "use fewer cores" | `--workers 2` | less load on the PC, slower |
 | "preview a part" | `--start 400 --end 420` | renders only that stretch |
+| "just the slides", "PDF" | `--pdf <file.pdf>` | slides PDF only, no video |
 | "show me a frame first" | `--stills t1,t2` | PNGs only, no video |
 
 ## Output format
