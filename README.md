@@ -1,6 +1,6 @@
 # NoteToScene
 
-A skill for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that turns a file of study notes into a full 3D lesson video.
+A skill for [Claude Code](https://claude.com/claude-code) and [Codex](https://developers.openai.com/codex) that turns a file of study notes into a full-coverage 3D lesson video.
 
 Give it a module's notes (HTML, PDF or Markdown) and it produces:
 
