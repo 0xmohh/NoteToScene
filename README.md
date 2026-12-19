@@ -34,6 +34,36 @@ Install these in order, in PowerShell:
 
 Close and reopen the terminal after steps 3 and 4.
 
+## Install with one prompt (recommended)
+
+Open a fresh Claude Code or Codex session on your Windows machine and paste this. It detects your home directory, harness and GPU, fetches the skill, installs every tool, and verifies — no edits needed:
+
+```
+Install the NoteToScene skill and all its tools on this Windows machine, end to end, then prove it works.
+
+1. Detect my setup yourself: my home directory ($HOME), whether this is Claude Code or Codex,
+   and whether I have an NVIDIA GPU (run `nvidia-smi`; "not found" means no NVIDIA card).
+
+2. Get the skill files:
+   git clone https://github.com/0xmohh/NoteToScene.git into a temp folder.
+   If git isn't installed, download
+   https://github.com/0xmohh/NoteToScene/archive/refs/heads/main.zip and extract it.
+   Copy the inner `NoteToScene` folder into my skills directory:
+   - Claude Code: $HOME/.claude/skills/NoteToScene
+   - Codex:       $HOME/.codex/skills/NoteToScene
+
+3. Read that folder's Setup.md and install everything it lists, in order: Bun, ffmpeg, Python,
+   uv (if missing), playwright-core (`bun install` in Tools), Playwright Chromium, and the voice
+   environment at $HOME/.notetoscene-tts (Kokoro, soundfile, edge-tts, the spaCy model).
+   Torch: if I have an NVIDIA GPU install the cu124 torch 2.6.0 build; otherwise keep the CPU torch.
+
+4. Verify with the proof commands in Setup.md section 5 and report what passed and what failed.
+   Ask me before any single download larger than ~1 GB. Don't make a lesson yet — just install and verify.
+   If this is Codex, assume network access and long-running commands are allowed.
+```
+
+Prefer to do it by hand? Follow the steps below instead.
+
 ## Install the skill
 
 1. Copy the `NoteToScene` folder from this repo to:
