@@ -62,9 +62,10 @@ Install the NoteToScene skill and all its tools on this Windows machine, end to 
    If this is Codex, assume network access and long-running commands are allowed.
 ```
 
-Prefer to do it by hand? Follow the steps below instead.
+## Install manually
 
-## Install the skill
+The other way: do the same steps yourself instead of pasting the prompt above.
+
 
 1. Copy the `NoteToScene` folder from this repo to:
    - Claude Code: `C:\Users\<you>\.claude\skills\NoteToScene`
